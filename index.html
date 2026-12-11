@@ -2625,15 +2625,15 @@ main .ban,.ban{margin-top:0}
       ctx.closePath(); ctx.stroke();
     }
     function ease(p){ return p<0 ? 0 : p>1 ? 1 : 1-Math.pow(1-p,3); }
-    // ciclo de 17 s: pelota (se arma 2,2 · queda 3,8 · se desarma 1,8) · isologo (se arma 2,2 · queda 3,8 · se desarma 1,8) · 1,4 s dispersas en total
-    var FASE = 8.5, CICLO = FASE*2;
+    // ciclo de 10 s, solo la pelota: se arma (2,2 s) · queda armada girando (4,5 s) · se expande por toda la imagen (2 s) · flota dispersa (1,3 s)
+    var CICLO = 10;
     function estado(t, d){
       if (t < 0.2) return [0,0];
-      var c = (t - 0.2) % CICLO, forma = c < FASE ? 0 : 1, u = c % FASE;
-      if (u < 2.2) return [forma, ease((u - d) / 1.7)];
-      if (u < 6.0) return [forma, 1];
-      if (u < 7.8) return [forma, 1 - ease((u - 6.0 - d*0.6) / 1.4)];
-      return [forma, 0];
+      var c = (t - 0.2) % CICLO;
+      if (c < 2.2) return [0, ease((c - d) / 1.7)];
+      if (c < 6.7) return [0, 1];
+      if (c < 8.7) return [0, 1 - ease((c - 6.7 - d*0.6) / 1.6)];
+      return [0, 0];
     }
     function cuadro(now){
       var t = (now - t0)/1000;
